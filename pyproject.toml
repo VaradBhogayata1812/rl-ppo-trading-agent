@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-agent"
+version = "1.0.0"
+description = "Multi-asset stock trading agent trained with PPO (reinforcement learning), with Alpaca paper-trading deployment."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Varad Bhogayata" }]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "gymnasium>=0.29",
+    "stable-baselines3>=2.2",
+    "torch>=2.0",
+    "ta>=0.11",
+    "yfinance>=0.2.40",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+live = ["alpaca-trade-api>=3.0", "python-dotenv>=1.0"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
